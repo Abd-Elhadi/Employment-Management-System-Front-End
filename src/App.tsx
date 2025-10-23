@@ -1,35 +1,40 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from "react";
+import {Routes, Route, Navigate} from "react-router-dom";
+import Login from "./pages/Login";
+import Dashboard from "./pages/Dashboard";
+import EmployeeList from "./pages/Employees/EmployeeList";
+import EmployeeForm from "./pages/Employees/EmployeeForm";
+import ProjectList from "./pages/Projects/ProjectList";
+import ProjectDetail from "./pages/Projects/ProjectDetail";
+import DepartmentList from "./pages/Departments/DepartmentList";
+import ClientList from "./pages/Clients/ClientList";
+import PrivateRoute from "./auth/PrivateRout";
+import Layout from "./components/Layout";
 
 function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    return (
+        <Routes>
+            <Route path="/login" element={<Login />} />
+            <Route
+                path="/"
+                element={
+                    <PrivateRoute>
+                        <Layout />
+                    </PrivateRoute>
+                }
+            >
+                <Route index element={<Dashboard />} />
+                <Route path="employees" element={<EmployeeList />} />
+                <Route path="employees/new" element={<EmployeeForm />} />
+                <Route path="employees/:id" element={<EmployeeForm />} />
+                <Route path="projects" element={<ProjectList />} />
+                <Route path="projects/:id" element={<ProjectDetail />} />
+                <Route path="departments" element={<DepartmentList />} />
+                <Route path="clients" element={<ClientList />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" />} />
+        </Routes>
+    );
 }
 
-export default App
+export default App;
