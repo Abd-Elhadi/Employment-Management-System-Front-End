@@ -125,7 +125,7 @@ export default function ClientList() {
                 )}
             </form>
 
-            <div className="bg-white rounded shadow overflow-auto">
+            <div className="bg-white rounded shadow overflow-auto p-4">
                 <table className="min-w-full">
                     <thead>
                         <tr>

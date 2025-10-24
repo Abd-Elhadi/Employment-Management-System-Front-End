@@ -17,6 +17,8 @@ export default function EmployeeList() {
         setEmployees(await getEmployees());
     };
 
+    console.log(employees);
+
     return (
         <div className="p-6">
             <div className="flex justify-between mb-4">
@@ -28,7 +30,7 @@ export default function EmployeeList() {
                     New
                 </button>
             </div>
-            <div className="bg-white rounded shadow overflow-auto">
+            <div className="bg-white rounded shadow overflow-auto p-4">
                 <table className="min-w-full">
                     <thead>
                         <tr>
@@ -47,7 +49,7 @@ export default function EmployeeList() {
                                 <td>
                                     {typeof e.department === "object"
                                         ? e.department?.name
-                                        : (e.department as any)}
+                                        : e.department}
                                 </td>
                                 <td>
                                     {new Intl.NumberFormat("en-US", {
